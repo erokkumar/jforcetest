@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${product.name} + ' - Online Store'">Product - Online Store</title>
+  <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Welcome to Our Online Store</h1>
+    <div class="header-nav">
+      <a th:href="@{/}">Home</a>
+      <a th:if="${username}" th:href="@{/account}">My Account</a>
+      <a th:if="${username}" th:href="@{/logout}">Logout</a>
+      <a th:unless="${username}" th:href="@{/login}">Login</a>
+    </div>
+  </header>
+
+  <p class="section-label">Item description and buy option:</p>
+
+  <div class="container">
+    <div class="product-detail">
+      <div class="detail-img">
+        <img class="thumb" th:src="${product.imageUrl}" alt="Product Image">
+      </div>
+      <div class="detail-info">
+        <h2 th:text="${product.name}">Product Name</h2>
+        <p class="detail-desc" th:text="${product.shortDescription}">Short description of the product.</p>
+        <p class="detail-price" th:text="'$' + ${#numbers.formatDecimal(product.price, 1, 2)}">$0.00</p>
+        <div class="actions">
+          <form class="inline" method="post" th:action="@{/cart/add/{id}(id=${product.id})}">
+            <button class="btn" type="submit">Add to Cart</button>
+          </form>
+          <form class="inline" method="post" th:action="@{/buy/{id}(id=${product.id})}">
+            <button class="btn" type="submit">Buy Now</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-description">
+      <h3>Product Description</h3>
+      <p th:text="${product.description}">Detailed description of the product.</p>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    &copy; 2026 Online Store. All rights reserved.
+  </footer>
+
+</body>
+</html>

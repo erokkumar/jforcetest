@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Store</title>
+  <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Welcome to Our Online Store</h1>
+    <div class="header-nav">
+      <span class="greeting" th:if="${username}" th:text="'Hi, ' + ${username}">Hi, user</span>
+      <a th:if="${username}" th:href="@{/account}">My Account</a>
+      <a th:if="${username}" th:href="@{/logout}">Logout</a>
+      <a th:unless="${username}" th:href="@{/login}">Login</a>
+      <a th:unless="${username}" th:href="@{/register}">Register</a>
+    </div>
+  </header>
+
+  <form class="search-bar" method="get" th:action="@{/}">
+    <input type="text" name="search" placeholder="Search for products..." th:value="${search}">
+  </form>
+
+  <div class="sale-banner">
+    Big Sale! Up to 50% off on selected items!
+  </div>
+
+  <nav class="categories">
+    <a class="category-btn" th:href="@{/(category='Electronics')}">Electronics</a>
+    <a class="category-btn" th:href="@{/(category='Clothing')}">Clothing</a>
+    <a class="category-btn" th:href="@{/(category='Home &amp; Kitchen')}">Home &amp; Kitchen</a>
+    <a class="category-btn" th:href="@{/(category='Sports')}">Sports</a>
+  </nav>
+
+  <section class="product-grid">
+    <div class="product-card" th:each="product : ${products}">
+      <span class="sale-tag" th:if="${product.onSale}">SALE</span>
+      <img class="thumb" th:src="${product.imageUrl}" alt="Product Image">
+      <h3><a th:href="@{/product/{id}(id=${product.id})}" th:text="${product.name}">Product</a></h3>
+      <p class="desc" th:text="${product.shortDescription}">Short description.</p>
+      <p class="price" th:text="'$' + ${#numbers.formatDecimal(product.price, 1, 2)}">$0.00</p>
+      <form class="inline" method="post" th:action="@{/cart/add/{id}(id=${product.id})}">
+        <button class="btn" type="submit">Add to Cart</button>
+      </form>
+    </div>
+    <p class="empty-note" th:if="${#lists.isEmpty(products)}">No products found.</p>
+  </section>
+
+  <footer class="site-footer">
+    &copy; 2026 Online Store. All rights reserved.
+  </footer>
+
+</body>
+</html>
